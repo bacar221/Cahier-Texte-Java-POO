@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.SeanceController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    
+    <Label text="AJOUTER UNE SÉANCE" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    
+    <GridPane hgap="10" vgap="10">
+        <Label text="Cours :" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+       <ComboBox fx:id="comboCours" prefWidth="200.0" style="-fx-text-fill: black; -fx-color: white;" />
+        
+        <Label text="Date :" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <DatePicker fx:id="datePicker" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+        
+        <Label text="Durée (min) :" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <TextField fx:id="dureeField" promptText="Ex: 120" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+        
+        <Label text="Contenu :" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <TextArea fx:id="contenuArea" prefHeight="100" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+    </GridPane>
+    
+    <Button text="Enregistrer la séance" onAction="#saveSeance" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+</VBox>

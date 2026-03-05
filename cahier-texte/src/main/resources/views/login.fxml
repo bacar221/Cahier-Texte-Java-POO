@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.LoginController">
+    <Label text="CONNEXION" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    <TextField fx:id="emailField" promptText="Email" maxWidth="200" />
+    <PasswordField fx:id="passwordField" promptText="Mot de passe" maxWidth="200" />
+    <Button text="Se connecter" onAction="#handleLogin" />
+    <Label fx:id="errorLabel" text="" style="-fx-text-fill: red;" />
+</VBox>

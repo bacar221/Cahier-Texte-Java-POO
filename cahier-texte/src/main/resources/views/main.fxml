@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="mainPane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.MainController">
+   <left>
+      <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+         <Label fx:id="nameLabel" text="Utilisateur" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+         <Label fx:id="roleLabel" text="Rôle" style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;" />
+         <Separator />
+         
+         <!-- Ces boutons seront affichés ou cachés selon le rôle -->
+         <Button fx:id="btnGestionUsers" text="Gérer Utilisateurs" onAction="#showGestionUsers" visible="false" maxWidth="Infinity" />
+         <Button fx:id="btnPdf" text="Générer Fiche PDF" onAction="#handleGeneratePdf" visible="false" managed="false" maxWidth="Infinity" style="-fx-background-color: #f39c12; -fx-text-fill: white;" />
+         <Button fx:id="btnMesCours" text="Mes Cours" onAction="#showMesCours" visible="false" maxWidth="Infinity" />
+         <Button fx:id="btnHistorique" text="Mon Historique" onAction="#showHistorique" managed="false" maxWidth="Infinity" visible="false" />
+         <Button fx:id="btnValider" text="Valider Séances" onAction="#showValidation" visible="false" maxWidth="Infinity" />
+         
+         <Region VBox.vgrow="ALWAYS" />
+         <Button text="Déconnexion" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" maxWidth="Infinity" />
+      </VBox>
+   </left>
+   <center>
+      <VBox alignment="CENTER" spacing="20">
+         <Label text="Bienvenue dans l'application Gestion Cahier de Texte" style="-fx-font-size: 18px;" />
+         <Label fx:id="welcomeMessage" text="Veuillez choisir une option dans le menu" />
+      </VBox>
+   </center>
+</BorderPane>
