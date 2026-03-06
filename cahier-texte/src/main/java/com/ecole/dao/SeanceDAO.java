@@ -55,6 +55,32 @@ public class SeanceDAO {
     }
     return liste;
 }
+  
+  public boolean deleteSeance(int idSeance) {
+	    String sql = "DELETE FROM seances WHERE id = ?";
+	    try (Connection conn = Database.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        
+	        stmt.setInt(1, idSeance);
+	        return stmt.executeUpdate() > 0; // Renvoie true si une ligne a été supprimée
+	        
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+  
+  public int countValidatedSeances() {
+	    String sql = "SELECT COUNT(*) FROM seances WHERE statut = 'VALIDE'";
+	    try (Connection conn = Database.getConnection();
+	         Statement stmt = conn.createStatement();
+	         ResultSet rs = stmt.executeQuery(sql)) {
+	        if (rs.next()) return rs.getInt(1);
+	    } catch (SQLException e) { e.printStackTrace(); }
+	    return 0;
+	}
+  
+  
     public List<Seance> getAllValidatedSeances() {
     List<Seance> liste = new ArrayList<>();
     // On récupère uniquement ce qui a été VALIDÉ par le responsable

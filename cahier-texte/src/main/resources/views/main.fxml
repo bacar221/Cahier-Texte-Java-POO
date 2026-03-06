@@ -2,28 +2,38 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane fx:id="mainPane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.MainController">
+<BorderPane fx:id="mainPane" prefHeight="650.0" prefWidth="1000.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.MainController">
    <left>
-      <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
-         <Label fx:id="nameLabel" text="Utilisateur" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-         <Label fx:id="roleLabel" text="Rôle" style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;" />
-         <Separator />
-         
-         <!-- Ces boutons seront affichés ou cachés selon le rôle -->
-         <Button fx:id="btnGestionUsers" text="Gérer Utilisateurs" onAction="#showGestionUsers" visible="false" maxWidth="Infinity" />
-         <Button fx:id="btnPdf" text="Générer Fiche PDF" onAction="#handleGeneratePdf" visible="false" managed="false" maxWidth="Infinity" style="-fx-background-color: #f39c12; -fx-text-fill: white;" />
-         <Button fx:id="btnMesCours" text="Mes Cours" onAction="#showMesCours" visible="false" maxWidth="Infinity" />
-         <Button fx:id="btnHistorique" text="Mon Historique" onAction="#showHistorique" managed="false" maxWidth="Infinity" visible="false" />
-         <Button fx:id="btnValider" text="Valider Séances" onAction="#showValidation" visible="false" maxWidth="Infinity" />
-         
-         <Region VBox.vgrow="ALWAYS" />
-         <Button text="Déconnexion" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" maxWidth="Infinity" />
+      <VBox prefWidth="240.0" spacing="12.0" styleClass="sidebar">
+         <children>
+            <VBox spacing="5.0" style="-fx-padding: 0 0 10 0;">
+               <children>
+                  <Label fx:id="nameLabel" text="Nom Utilisateur" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" />
+                  <Label fx:id="roleLabel" text="ROLE" style="-fx-text-fill: #95a5a6; -fx-font-size: 12px;" />
+                  <Label fx:id="welcomeMessage" text="..." />
+               </children>
+            </VBox>
+            
+            <Separator opacity="0.1" />
+            
+            <Button fx:id="btnGestionUsers" maxWidth="Infinity" onAction="#showGestionUsers" text="👥  Gestion Utilisateurs" visible="false" managed="false" styleClass="menu-button" />
+            <Button fx:id="btnMesCours" maxWidth="Infinity" onAction="#showMesCours" text="📚  Mes Cours" visible="false" managed="false" styleClass="menu-button" />
+            <Button fx:id="btnHistorique" maxWidth="Infinity" onAction="#showHistorique" text="📜  Mon Historique" visible="false" managed="false" styleClass="menu-button" />
+            <Button fx:id="btnValider" maxWidth="Infinity" onAction="#showValidation" text="✅  Valider Séances" visible="false" managed="false" styleClass="menu-button" />
+            <Button fx:id="btnPdf" maxWidth="Infinity" onAction="#handleGeneratePdf" text="🖨️  Générer PDF" visible="false" managed="false" styleClass="menu-button" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <Button maxWidth="Infinity" onAction="#handleLogout" text="🚪  Déconnexion" style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" />
+         </children>
       </VBox>
    </left>
    <center>
-      <VBox alignment="CENTER" spacing="20">
-         <Label text="Bienvenue dans l'application Gestion Cahier de Texte" style="-fx-font-size: 18px;" />
-         <Label fx:id="welcomeMessage" text="Veuillez choisir une option dans le menu" />
+      <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white;">
+         <children>
+            <Label text="Bienvenue dans votre Cahier de Texte Numérique" style="-fx-font-size: 22px; -fx-text-fill: #2c3e50; -fx-font-weight: lighter;" />
+            <Label text="Sélectionnez une option dans le menu pour commencer" style="-fx-text-fill: #7f8c8d;" />
+         </children>
       </VBox>
    </center>
 </BorderPane>

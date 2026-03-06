@@ -16,16 +16,52 @@ public class HistoriqueController {
     @FXML private TableColumn<Seance, Integer> colDuree;
 
     private SeanceDAO seanceDAO = new SeanceDAO();
+    private Utilisateur currentProf; // <--- On garde le prof en mémoire pour rafraîchir
 
     public void initData(Utilisateur prof) {
-        // Lier les colonnes aux attributs de la classe Seance
+        this.currentProf = prof; // On stocke le prof
+        
+        // Configuration des colonnes
         colCours.setCellValueFactory(new PropertyValueFactory<>("nomCours"));
         colDate.setCellValueFactory(new PropertyValueFactory<>("date"));
         colDuree.setCellValueFactory(new PropertyValueFactory<>("duree"));
         colContenu.setCellValueFactory(new PropertyValueFactory<>("contenu"));
         colStatut.setCellValueFactory(new PropertyValueFactory<>("statut"));
 
-        // Charger les données
-        tableSeances.setItems(FXCollections.observableArrayList(seanceDAO.getSeancesByEnseignant(prof.getId())));
+        refreshTable(); // On appelle la méthode de remplissage
+    }
+
+    // --- CETTE MÉTHODE ENLÈVE LA LIGNE ROUGE ---
+    private void refreshTable() {
+        if (currentProf != null) {
+            tableSeances.setItems(FXCollections.observableArrayList(seanceDAO.getSeancesByEnseignant(currentProf.getId())));
+        }
+    }
+
+    @FXML
+    private void handleDeleteSeance() {
+        Seance selected = tableSeances.getSelectionModel().getSelectedItem();
+        
+        if (selected == null) {
+            new Alert(Alert.AlertType.WARNING, "Veuillez sélectionner une séance !").show();
+            return;
+        }
+
+        // On ne peut supprimer que si c'est encore "EN_ATTENTE"
+        if (!selected.getStatut().equals("EN_ATTENTE")) {
+            new Alert(Alert.AlertType.ERROR, "Impossible de supprimer une séance déjà validée ou rejetée !").show();
+            return;
+        }
+
+        // Confirmation
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer cette séance ?", ButtonType.YES, ButtonType.NO);
+        confirm.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.YES) {
+                if (seanceDAO.deleteSeance(selected.getId())) {
+                    refreshTable(); // Rafraîchissement automatique
+                    System.out.println("Séance supprimée.");
+                }
+            }
+        });
     }
 }

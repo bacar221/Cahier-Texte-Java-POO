@@ -26,4 +26,16 @@ public class CoursDAO {
     System.out.println("Nombre de cours envoyés à l'interface : " + liste.size()); // <--- ET CELLE-CI
     return liste;
 }
+   public boolean createCours(String nom, int idEnseignant) {
+	    String sql = "INSERT INTO cours (nom_cours, id_enseignant) VALUES (?, ?)";
+	    try (Connection conn = com.ecole.utils.Database.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        stmt.setString(1, nom);
+	        stmt.setInt(2, idEnseignant);
+	        return stmt.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
 }

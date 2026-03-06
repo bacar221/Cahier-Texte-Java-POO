@@ -1,26 +1,33 @@
 package com.ecole.controllers;
 
+import java.util.List;
+
 import com.ecole.dao.SeanceDAO;
+import com.ecole.dao.UserDAO;
 import com.ecole.models.Utilisateur;
 import com.ecole.utils.PdfGenerator;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.*;
-import java.util.List;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 
 public class MainController {
     @FXML private BorderPane mainPane; // On récupère le conteneur principal
     @FXML private Label nameLabel, roleLabel;
+    @FXML private Label welcomeMessage; // Pour afficher le texte des stats
     @FXML private Button btnGestionUsers, btnMesCours, btnValider;
     @FXML private Button btnHistorique;
     @FXML private Button btnPdf;
 
     // Variable pour garder l'utilisateur en mémoire dans cette fenêtre
     private Utilisateur currentUser; 
-
+    private UserDAO userDao = new UserDAO(); // Pour compter les utilisateurs
+    private SeanceDAO seanceDAO = new SeanceDAO(); // Pour compter les séances
+    
     public void setUserInfo(Utilisateur user) {
         this.currentUser = user; // On stocke l'utilisateur connecté
         
@@ -73,6 +80,7 @@ public class MainController {
             System.out.println("Erreur lors du chargement de la vue : " + e.getMessage());
         }
     }
+    
     @FXML
     private void showHistorique() {
     try {
@@ -126,7 +134,17 @@ public class MainController {
         e.printStackTrace();
     }
 }
-
+    public void afficherStats1() {
+        // On récupère les chiffres depuis la base de données
+        int nbUsers = userDao.countUsers();
+        int nbSeances = seanceDAO.countValidatedSeances();
+        
+        // On met à jour le texte à l'écran
+        welcomeMessage.setText("Statistiques globales : " + nbUsers + 
+                               " utilisateurs enregistrés et " + nbSeances + 
+                               " séances validées dans le système.");
+    }
+    
     @FXML
     private void handleGeneratePdf() {
     try {
@@ -148,6 +166,21 @@ public class MainController {
     }
 }
 
+    
+ // Dans une méthode afficherStats()
+    public void afficherStats() {
+        // Requêtes SQL simples : 
+        // SELECT COUNT(*) FROM utilisateurs
+        // SELECT COUNT(*) FROM seances WHERE statut='VALIDE'
+        int nbUsers = userDao.countUsers();
+        int nbSeances = seanceDAO.countValidatedSeances();
+        
+        // Affiche ces chiffres dans des labels sur ton écran d'accueil
+        welcomeMessage.setText("Le système compte actuellement " + nbUsers + 
+                               " utilisateurs et " + nbSeances + " séances validées.");
+    }
+    
+    
     @FXML
     private void showGestionUsers() {
     try {

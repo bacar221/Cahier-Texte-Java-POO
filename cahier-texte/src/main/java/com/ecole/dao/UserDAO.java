@@ -1,4 +1,6 @@
 package com.ecole.dao;
+import java.util.List;
+import java.util.ArrayList;
 import com.ecole.models.*;
 import com.ecole.utils.Database;
 import java.sql.*;
@@ -38,4 +40,29 @@ public class UserDAO {
         return false;
     }
 }
+   
+    public int countUsers() {
+        String sql = "SELECT COUNT(*) FROM utilisateurs";
+        try (Connection conn = Database.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            if (rs.next()) return rs.getInt(1);
+        } catch (SQLException e) { e.printStackTrace(); }
+        return 0;
+    }
+    
+    public List<Utilisateur> getEnseignants() {
+        List<Utilisateur> liste = new ArrayList<>();
+        String sql = "SELECT * FROM utilisateurs WHERE role = 'ENSEIGNANT'";
+        try (Connection conn = Database.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                // On crée des objets Enseignant
+                liste.add(new Enseignant(rs.getInt("id"), rs.getString("nom"), 
+                                        rs.getString("prenom"), rs.getString("email")));
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return liste;
+    }
 }

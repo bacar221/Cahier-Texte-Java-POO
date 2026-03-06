@@ -10,6 +10,11 @@ public abstract class Utilisateur {
         this.role = role;
     }
     
+    @Override
+    public String toString() {
+        return prenom + " " + nom; // C'est ce qui sera affiché dans le menu déroulant
+    }
+    
     public int getId() {
     return id;
 }
