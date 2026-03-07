@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 
 <BorderPane fx:id="mainPane" prefHeight="650.0" prefWidth="1000.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.MainController">
    <left>
       <VBox prefWidth="240.0" spacing="12.0" styleClass="sidebar">
          <children>
+         <HBox alignment="CENTER" style="-fx-padding: 0 0 10 0;">
+         <ImageView fitWidth="120.0" preserveRatio="true">
+            <image>
+               <Image url="@../images/logo.png" />
+            </image>
+         </ImageView>
+      </HBox>
+      
+      <Separator opacity="0.1" />
             <VBox spacing="5.0" style="-fx-padding: 0 0 10 0;">
                <children>
                   <Label fx:id="nameLabel" text="Nom Utilisateur" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" />
@@ -16,6 +27,8 @@
             
             <Separator opacity="0.1" />
             
+            <Button fx:id="btnGestionUsers" maxWidth="Infinity" onAction="#showGestionUsers" text="👥  Gestion Utilisateurs" visible="false" managed="false" styleClass="menu-button" />
+            <Button fx:id="btnAccueil" maxWidth="Infinity" onAction="#handleShowAccueil" text="🏠  Accueil / Stats" styleClass="menu-button" />
             <Button fx:id="btnGestionUsers" maxWidth="Infinity" onAction="#showGestionUsers" text="👥  Gestion Utilisateurs" visible="false" managed="false" styleClass="menu-button" />
             <Button fx:id="btnMesCours" maxWidth="Infinity" onAction="#showMesCours" text="📚  Mes Cours" visible="false" managed="false" styleClass="menu-button" />
             <Button fx:id="btnHistorique" maxWidth="Infinity" onAction="#showHistorique" text="📜  Mon Historique" visible="false" managed="false" styleClass="menu-button" />

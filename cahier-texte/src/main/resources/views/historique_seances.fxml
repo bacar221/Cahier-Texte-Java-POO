@@ -3,18 +3,39 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<VBox spacing="10" alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.HistoriqueController">
+<VBox spacing="15" alignment="TOP_CENTER" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.HistoriqueController">
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-    <Label text="HISTORIQUE DES SÉANCES" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
-    <Button text="Supprimer la séance sélectionnée" onAction="#handleDeleteSeance" 
-        style="-fx-background-color: #c0392b; -fx-text-fill: white;" />
-    <TableView fx:id="tableSeances" prefHeight="400">
+    
+    <Label text="MES SÉANCES (Cahier de Texte)" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <Label fx:id="totalHeuresLabel" text="Total validé : 0h 00min" style="-fx-font-weight: bold;" />
+    
+    <TableView fx:id="tableSeances" prefHeight="250" onMouseClicked="#loadSelection">
         <columns>
-            <TableColumn fx:id="colCours" text="Cours" prefWidth="150" />
+            <TableColumn fx:id="colCours" text="Cours" prefWidth="120" />
             <TableColumn fx:id="colDate" text="Date" prefWidth="100" />
-            <TableColumn fx:id="colDuree" text="Durée (min)" prefWidth="80" />
+            <TableColumn fx:id="colDuree" text="Min" prefWidth="50" />
             <TableColumn fx:id="colContenu" text="Contenu" prefWidth="250" />
             <TableColumn fx:id="colStatut" text="Statut" prefWidth="100" />
         </columns>
     </TableView>
+	
+	<Label fx:id="rejetLabel" text="" visible="false" managed="false" 
+       style="-fx-text-fill: red; -fx-background-color: #ffeaea; -fx-padding: 10; -fx-background-radius: 5;" />
+       
+    <Separator />
+
+    <!-- ZONE DE MODIFICATION -->
+    <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 10;">
+        <Label text="Modifier la séance sélectionnée" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+       
+        <HBox spacing="15" alignment="CENTER">
+            <DatePicker fx:id="dateEdit" promptText="Nouvelle Date" prefWidth="150" />
+            <TextField fx:id="dureeEdit" promptText="Durée (min)" prefWidth="100" />
+            <TextField fx:id="contenuEdit" promptText="Nouveau contenu" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="💾 Enregistrer les modifications" onAction="#handleUpdateSeance" styleClass="button-save" />
+            <Button text="🗑️ Supprimer" onAction="#handleDeleteSeance" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+        </HBox>
+    </VBox>
 </VBox>

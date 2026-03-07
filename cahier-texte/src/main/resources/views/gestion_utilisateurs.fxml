@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
@@ -6,51 +7,60 @@
 <ScrollPane fitToWidth="true" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.AdminController">
    <content>
       <VBox spacing="20" alignment="TOP_CENTER" style="-fx-background-color: white;">
-          <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+          <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
           
-          <Label text="PANNEAU D'ADMINISTRATION" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+          <Label text="ADMINISTRATION DES COMPTES" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
           
-          <!-- SECTION 1 : CRÉATION D'UTILISATEUR -->
-          <VBox spacing="10" style="-fx-border-color: #ecf0f1; -fx-border-width: 0 0 2 0; -fx-padding: 0 0 20 0;">
-              <Label text="1. CRÉER UN NOUVEL UTILISATEUR (PROF / RESPONSABLE)" style="-fx-font-weight: bold; -fx-text-fill: #34495e;" />
-              <GridPane hgap="15" vgap="10" alignment="CENTER">
-                  <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="0" />
-                  <TextField fx:id="nomField" promptText="Nom" GridPane.rowIndex="0" GridPane.columnIndex="1" />
-                  
-                  <Label text="Prénom :" GridPane.rowIndex="1" GridPane.columnIndex="0" />
-                  <TextField fx:id="prenomField" promptText="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="1" />
-                  
-                  <Label text="Email :" GridPane.rowIndex="2" GridPane.columnIndex="0" />
-                  <TextField fx:id="emailField" promptText="email@ecole.sn" GridPane.rowIndex="2" GridPane.columnIndex="1" />
-                  
-                  <Label text="Mot de passe :" GridPane.rowIndex="3" GridPane.columnIndex="0" />
-                  <PasswordField fx:id="passField" promptText="••••••••" GridPane.rowIndex="3" GridPane.columnIndex="1" />
-                  
-                  <Label text="Rôle :" GridPane.rowIndex="4" GridPane.columnIndex="0" />
-                  <ComboBox fx:id="roleCombo" prefWidth="200" promptText="Choisir un rôle" GridPane.rowIndex="4" GridPane.columnIndex="1" />
-              </GridPane>
-              <HBox alignment="CENTER">
-                  <Button text="Créer l'utilisateur" onAction="#handleCreateUser" styleClass="button-save" />
-              </HBox>
-          </VBox>
+          <HBox spacing="20" alignment="CENTER">
+              <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 10;">
+                  <Label text="Nouveau Compte" style="-fx-font-weight: bold;" />
+                  <TextField fx:id="nomField" promptText="Nom" />
+                  <TextField fx:id="prenomField" promptText="Prénom" />
+                  <TextField fx:id="emailField" promptText="Email" />
+                  <PasswordField fx:id="passField" promptText="Password" />
+                  <ComboBox fx:id="roleCombo" prefWidth="200" promptText="Choisir Rôle" />
+                  <Button text="Créer Utilisateur" onAction="#handleCreateUser" maxWidth="Infinity" styleClass="button-save" />
+              </VBox>
+              
+              <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 10;">
+                  <Label text="Nouvelle Assignation" style="-fx-font-weight: bold;" />
+                  <TextField fx:id="nomCoursField" promptText="Nom du cours" />
+                  <ComboBox fx:id="comboProfs" prefWidth="200" promptText="Choisir Professeur" />
+                  <Button text="Assigner Cours" onAction="#handleCreateCourse" maxWidth="Infinity" style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+              </VBox>
+          </HBox>
 
-          <!-- SECTION 2 : ASSIGNATION DES COURS -->
-          <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
-              <Label text="2. CRÉER ET ASSIGNER UN COURS" style="-fx-font-weight: bold; -fx-text-fill: #34495e;" />
-              <GridPane hgap="15" vgap="10" alignment="CENTER">
-                  <Label text="Nom du cours :" GridPane.rowIndex="0" GridPane.columnIndex="0" />
-                  <TextField fx:id="nomCoursField" promptText="Ex: Algorithmique" GridPane.rowIndex="0" GridPane.columnIndex="1" />
-                  
-                  <Label text="Enseignant :" GridPane.rowIndex="1" GridPane.columnIndex="0" />
-                  <ComboBox fx:id="comboProfs" prefWidth="200" promptText="Choisir le professeur" GridPane.rowIndex="1" GridPane.columnIndex="1" />
-              </GridPane>
-              <HBox alignment="CENTER">
-                  <Button text="Assigner le cours" onAction="#handleCreateCourse" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" />
-              </HBox>
-          </VBox>
+          <Separator />
+
+          <HBox spacing="20" alignment="CENTER">
+              <VBox spacing="10" HBox.hgrow="ALWAYS">
+                  <Label text="COMPTES UTILISATEURS" style="-fx-font-weight: bold;" />
+                  <TableView fx:id="tableUsers" prefHeight="250">
+                      <columns>
+                          <TableColumn fx:id="colNom" text="Nom" prefWidth="120" />
+                          <TableColumn fx:id="colEmail" text="Email" prefWidth="150" />
+                          <TableColumn fx:id="colStatut" text="Validé" prefWidth="60" />
+                      </columns>
+                  </TableView>
+                  <HBox spacing="10">
+                      <Button text="✅ Valider" onAction="#handleValidateAccount" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+                      <Button text="🗑️ Supprimer" onAction="#handleDeleteUser" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                  </HBox>
+              </VBox>
+
+              <VBox spacing="10" HBox.hgrow="ALWAYS">
+                  <Label text="COURS ASSIGNÉS" style="-fx-font-weight: bold;" />
+                  <TableView fx:id="tableCours" prefHeight="250">
+                      <columns>
+                          <TableColumn fx:id="colNomCours" text="Cours" prefWidth="150" />
+                          <TableColumn fx:id="colProfCours" text="Enseignant" prefWidth="150" />
+                      </columns>
+                  </TableView>
+                  <Button text="🗑️ Supprimer Cours" onAction="#handleDeleteCourse" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+              </VBox>
+          </HBox>
           
-          <Separator prefWidth="400" />
-          <Label fx:id="statusLabel" text="" style="-fx-font-weight: bold;" />
+          <Label fx:id="statusLabel" text="" />
       </VBox>
    </content>
 </ScrollPane>

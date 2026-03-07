@@ -9,14 +9,21 @@ public class Seance {
     private int duree;
     private String contenu;
     private String statut;
+    private String commentaireRejet;
 
-    public Seance(int id, String nomCours, LocalDate date, int duree, String contenu, String statut) {
+    public Seance(int id, String nomCours, LocalDate date, int duree, String contenu, String statut, String commentaireRejet) {
         this.id = id;
         this.nomCours = nomCours;
         this.date = date;
         this.duree = duree;
         this.contenu = contenu;
         this.statut = statut;
+        this.commentaireRejet = commentaireRejet;
+    }
+    
+    public String getCommentaireRejet() { 
+    	return commentaireRejet;
+    	
     }
 
     // Getters (Indispensables pour le TableView)

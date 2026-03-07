@@ -10,10 +10,13 @@ import com.ecole.utils.PdfGenerator;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class MainController {
     @FXML private BorderPane mainPane; // On récupère le conteneur principal
@@ -22,6 +25,7 @@ public class MainController {
     @FXML private Button btnGestionUsers, btnMesCours, btnValider;
     @FXML private Button btnHistorique;
     @FXML private Button btnPdf;
+    @FXML private Button btnAccueil;
 
     // Variable pour garder l'utilisateur en mémoire dans cette fenêtre
     private Utilisateur currentUser; 
@@ -39,6 +43,13 @@ public class MainController {
         btnMesCours.setVisible(false);
         btnValider.setVisible(false);
         btnHistorique.setVisible(false);
+        
+     // Dans setUserInfo du MainController
+        if (user.getRole().equals("CHEF")) {
+            btnGestionUsers.setVisible(true);
+            btnPdf.setVisible(true);
+            showDashboard(); // <--- Affiche les stats dès qu'il rentre dans l'appli !
+        }
 
         // Affichage des boutons selon le rôle
         if (user.getRole().equals("CHEF")) {
@@ -55,6 +66,42 @@ public class MainController {
             btnValider.setVisible(true);
             btnValider.setManaged(true);
         }
+    }
+    
+    @FXML
+    private void handleShowAccueil() {
+        // 1. Créer un conteneur VBox pour le centre
+        VBox homeBox = new VBox(20);
+        homeBox.setAlignment(javafx.geometry.Pos.CENTER);
+        homeBox.setStyle("-fx-background-color: white;");
+
+        // 2. Créer le titre
+        Label titleLabel = new Label("Bienvenue dans votre Cahier de Texte Numérique");
+        titleLabel.setStyle("-fx-font-size: 22px; -fx-text-fill: #2c3e50;");
+
+        // 3. Créer le label des statistiques
+        Label statsLabel = new Label();
+        
+        // On récupère les données en temps réel
+        int totalUsers = userDao.countUsers();
+        int valides = seanceDAO.countSeancesByStatut("VALIDE");
+        
+        // On adapte le message selon le rôle
+        if (currentUser.getRole().equals("CHEF")) {
+            statsLabel.setText("Statistiques globales :\n\n" +
+                               "• " + totalUsers + " Utilisateurs enregistrés\n" +
+                               "• " + valides + " Séances validées dans le système");
+        } else {
+            statsLabel.setText("Sélectionnez une option dans le menu à gauche pour commencer votre travail.");
+        }
+        
+        statsLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #7f8c8d; -fx-text-alignment: center;");
+
+        // 4. Ajouter les labels au conteneur
+        homeBox.getChildren().addAll(titleLabel, statsLabel);
+
+        // 5. Mettre ce conteneur au centre du BorderPane
+        mainPane.setCenter(homeBox);
     }
 
     @FXML
@@ -182,6 +229,20 @@ public class MainController {
     
     
     @FXML
+    private void showDashboard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/dashboard.fxml"));
+            Parent view = loader.load();
+            
+            DashboardController ctrl = loader.getController();
+            ctrl.initData(); // Charge les chiffres
+            
+            mainPane.setCenter(view);
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+    
+    
+    @FXML
     private void showGestionUsers() {
     try {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/gestion_utilisateurs.fxml"));
@@ -192,6 +253,23 @@ public class MainController {
 
     @FXML
     private void handleLogout() {
-        System.exit(0);
+        try {
+            // 1. Charger le fichier FXML du Login
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/login.fxml"));
+            Parent root = loader.load();
+
+            // 2. Récupérer la fenêtre actuelle (Stage)
+            Stage stage = (Stage) mainPane.getScene().getWindow();
+
+            // 3. Changer la scène pour revenir au Login
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.setTitle("Cahier de Texte - Connexion");
+            stage.centerOnScreen(); // Pour recentrer la petite fenêtre de login
+            stage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

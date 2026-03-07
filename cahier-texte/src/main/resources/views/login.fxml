@@ -2,11 +2,20 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.*?>
 
 <StackPane prefHeight="500.0" prefWidth="700.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ecole.controllers.LoginController">
    <children>
       <VBox alignment="CENTER" maxWidth="350.0" prefHeight="400.0" spacing="20.0" styleClass="login-container">
          <children>
+         <ImageView fitWidth="180.0" preserveRatio="true">
+         <image>
+            <Image url="@../images/logo.png" />
+         </image>
+      </ImageView>
+      
+     <Text text="" style="-fx-font-size: 20px; -fx-fill: #2c3e50; -fx-font-weight: bold;" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="CONNEXION" style="-fx-font-size: 24px; -fx-fill: #2c3e50; -fx-font-weight: bold;" />
             
             <VBox spacing="5.0">

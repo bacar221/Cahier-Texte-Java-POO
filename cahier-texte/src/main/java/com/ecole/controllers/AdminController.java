@@ -1,77 +1,96 @@
 package com.ecole.controllers;
 
-import java.util.List;
-
 import com.ecole.dao.UserDAO;
+import com.ecole.dao.CoursDAO;
 import com.ecole.models.Utilisateur;
-
+import com.ecole.models.Cours;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 public class AdminController {
-    @FXML private TextField nomField, prenomField, emailField;
+    // Champs FXML
+    @FXML private TextField nomField, prenomField, emailField, nomCoursField;
     @FXML private PasswordField passField;
     @FXML private ComboBox<String> roleCombo;
-    @FXML private Label statusLabel;
-    @FXML private TextField nomCoursField;
     @FXML private ComboBox<Utilisateur> comboProfs;
-    
+    @FXML private Label statusLabel;
+
+    // Tableaux
+    @FXML private TableView<Utilisateur> tableUsers;
+    @FXML private TableColumn<Utilisateur, String> colNom, colEmail, colStatut;
+
+    @FXML private TableView<Cours> tableCours;
+    @FXML private TableColumn<Cours, String> colNomCours, colProfCours;
 
     private UserDAO userDao = new UserDAO();
-    private com.ecole.dao.CoursDAO coursDAO = new com.ecole.dao.CoursDAO(); 
+    private CoursDAO coursDAO = new CoursDAO();
 
     @FXML
     public void initialize() {
-        // On remplit le combo avec les rôles possibles
-        roleCombo.getItems().addAll("ENSEIGNANT", "RESPONSABLE", "CHEF");
-     // 2. Charger les professeurs pour l'assignation de cours
+        roleCombo.getItems().addAll("ENSEIGNANT", "RESPONSABLE");
+        
+        // Liaison Tableau Utilisateurs
+        colNom.setCellValueFactory(new PropertyValueFactory<>("nomComplet"));
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
+        colStatut.setCellValueFactory(new PropertyValueFactory<>("statut"));
+        
+        // Liaison Tableau Cours
+        colNomCours.setCellValueFactory(new PropertyValueFactory<>("nomCours"));
+        colProfCours.setCellValueFactory(new PropertyValueFactory<>("nomEnseignant"));
+
+        refreshUserTable();
+        refreshCoursTable();
         chargerListeProfs();
     }
-    
-    public void chargerListeProfs() {
-        // On récupère la liste depuis le DAO
-        List<Utilisateur> profs = userDao.getEnseignants();
-        
-        // On vide et on remplit le ComboBox
-        comboProfs.getItems().clear();
-        comboProfs.getItems().addAll(profs);
-        
-        System.out.println("DEBUG: " + profs.size() + " profs chargés dans le menu.");
-    }
-    
-    @FXML
-    private void handleCreateUser() {
-        boolean success = userDao.createUser(
-            nomField.getText(), prenomField.getText(), 
-            emailField.getText(), passField.getText(), 
-            roleCombo.getValue()
-        );
 
-        if (success) {
-            statusLabel.setText("Utilisateur créé avec succès !");
-            statusLabel.setStyle("-fx-text-fill: green;");
-            // Effacer les champs
-            nomField.clear(); prenomField.clear(); emailField.clear(); passField.clear();
-        } else {
-            statusLabel.setText("Erreur lors de la création.");
-            statusLabel.setStyle("-fx-text-fill: red;");
+    private void refreshUserTable() {
+        tableUsers.setItems(FXCollections.observableArrayList(userDao.getAllUsers()));
+    }
+
+    private void refreshCoursTable() {
+        tableCours.setItems(FXCollections.observableArrayList(coursDAO.getAllCoursWithProfs()));
+    }
+
+    public void chargerListeProfs() {
+        comboProfs.getItems().setAll(userDao.getEnseignants());
+    }
+
+    @FXML private void handleCreateUser() { 
+        if(userDao.createUser(nomField.getText(), prenomField.getText(), emailField.getText(), passField.getText(), roleCombo.getValue())) {
+            refreshUserTable();
+            chargerListeProfs();
         }
     }
-    
-    @FXML
-    private void handleCreateCourse() {
-        String nom = nomCoursField.getText();
-        Utilisateur prof = comboProfs.getValue();
-        if (nom.isEmpty() || prof == null) return;
 
-        // Ajoute une méthode createCours(nom, idProf) dans CoursDAO
-        boolean success = coursDAO.createCours(nom, prof.getId());
-        if (success) {
-            new Alert(Alert.AlertType.INFORMATION, "Cours assigné avec succès !").show();
+    @FXML private void handleCreateCourse() {
+        if(coursDAO.createCours(nomCoursField.getText(), comboProfs.getValue().getId())) {
+            refreshCoursTable();
+        }
+    }
+
+    @FXML private void handleValidateAccount() {
+        Utilisateur selected = tableUsers.getSelectionModel().getSelectedItem();
+        if (selected != null && userDao.validerCompte(selected.getId())) {
+            refreshUserTable();
+            chargerListeProfs();
+        }
+    }
+
+    @FXML private void handleDeleteUser() {
+        Utilisateur selected = tableUsers.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            userDao.deleteUser(selected.getId());
+            refreshUserTable();
+        }
+    }
+
+    @FXML private void handleDeleteCourse() {
+        Cours selected = tableCours.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            coursDAO.deleteCours(selected.getId());
+            refreshCoursTable();
         }
     }
 }
